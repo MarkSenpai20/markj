@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "markj/1.0",
+  "name": "platformer_gap_verification",
+  "gravity": -24,
+  "fixedHz": 60,
+  "entities": [
+    {
+      "id": "start_pad",
+      "tag": "ground",
+      "body": "static",
+      "pos": [-5.2, -0.4, 0],
+      "rot": [0, 0, 0],
+      "halfExtents": [2.45, 0.46, 1.65],
+      "scultaPipe": "box(4.8, 0.8, 3.2) | mat(\"slate\", color=(0.24, 0.30, 0.42), metallic=0.6, roughness=0.45) | union(box(4.9, 0.12, 3.3, at=(0,0.4,0)) | mat(\"cyan\", color=(0.15, 0.65, 0.92), metallic=0.8, roughness=0.25))"
+    },
+    {
+      "id": "goal_pad",
+      "tag": "ground",
+      "body": "static",
+      "pos": [6.4, -0.4, 0],
+      "rot": [0, 0, 0],
+      "halfExtents": [2.45, 0.46, 1.65],
+      "scultaPipe": "box(4.8, 0.8, 3.2) | mat(\"slate\", color=(0.24, 0.30, 0.42), metallic=0.6, roughness=0.45) | union(box(4.9, 0.12, 3.3, at=(0,0.4,0)) | mat(\"emerald\", color=(0.08, 0.78, 0.52), metallic=0.8, roughness=0.25))"
+    },
+    {
+      "id": "player",
+      "tag": "player",
+      "body": "dynamic",
+      "pos": [-6.0, 0.85, 0],
+      "rot": [0, 0, 0],
+      "halfExtents": [0.38, 0.53, 0.38],
+      "scultaPipe": "box(0.76, 1.05, 0.72) | mat(\"mech\", color=(0.86, 0.92, 0.98), metallic=0.55, roughness=0.28) | union(box(0.58, 0.24, 0.24, at=(0,0.22,0.34)) | mat(\"visor\", color=(0.1, 0.88, 1.0), emissive=(0.1, 0.75, 0.95)))",
+      "controller": {
+        "type": "platformer",
+        "speed": 6.8,
+        "jumpForce": 11.4
+      }
+    },
+    {
+      "id": "goal_beacon",
+      "tag": "goal",
+      "body": "trigger",
+      "pos": [7.2, 1.05, 0],
+      "rot": [0, 0, 0],
+      "halfExtents": [0.66, 0.9, 0.66],
+      "scultaPipe": "torus(0.55, 0.11) | mat(\"ring\", color=(0.12, 0.95, 0.62), emissive=(0.08, 0.7, 0.45)) | union(cyl(0.14, 1.4, at=(0,-0.2,0)) | mat(\"core\", color=(0.85, 1.0, 0.95)))",
+      "controller": {
+        "type": "spinner",
+        "rate": 2.2
+      }
+    }
+  ]
+}

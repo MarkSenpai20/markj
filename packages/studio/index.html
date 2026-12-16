@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MarkJ Studio — Agent-Native 3D Runtime</title>
+  <style>
+    :root {
+      --bg: #090c12;
+      --panel: rgba(15, 20, 30, 0.86);
+      --border: #232d42;
+      --text: #e8eef8;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      touch-action: none;
+    }
+    #viewport { position: fixed; inset: 0; }
+    .topbar {
+      position: fixed; top: 12px; left: 12px; right: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(8px); z-index: 10;
+    }
+    .bar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .logo { font-weight: 800; letter-spacing: 0.05em; font-size: 13px; color: var(--cyan); }
+    .sync-badge {
+      font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; transition: all 0.2s;
+    }
+    .sync-badge.pulse { background: rgba(56, 189, 248, 0.35); border-color: var(--cyan); color: #e0f2fe; }
+    .scene-select {
+      background: #161f30; color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 8px; font-size: 12px; outline: none; cursor: pointer;
+    }
+    .stat { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+    .stat b { color: var(--text); }
+    .btn {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: #161f30; color: var(--text); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .btn:hover { background: #1f2b42; }
+    .btn.primary { background: rgba(56, 189, 248, 0.18); border-color: var(--cyan); color: #bae6fd; }
+    .btn.emerald { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #a7f3d0; }
+    .btn.amber { background: rgba(245, 158, 11, 0.2); border-color: var(--amber); color: #fde68a; }
+
+    /* Mobile Touch Controls */
+    .touch-controls {
+      position: fixed; bottom: 24px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      pointer-events: none; z-index: 15;
+    }
+    .touch-controls.hidden { display: none; }
+    .stick-base {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: rgba(15, 20, 30, 0.55); border: 2px solid rgba(56, 189, 248, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto; touch-action: none;
+    }
+    .stick-knob {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.75); border: 2px solid #e0f2fe;
+      pointer-events: none;
+    }
+    .jump-btn {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.28); border: 2px solid var(--emerald);
+      color: #d1fae5; font-weight: 800; font-size: 13px;
+      pointer-events: auto; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      padding: 8px 14px; border-radius: 8px; background: #161f30;
+      border: 1px solid var(--cyan); font-size: 12px; opacity: 0;
+      transition: opacity 0.2s; pointer-events: none; z-index: 25;
+    }
+    .toast.show { opacity: 1; }
+    .drop-hint {
+      position: fixed; inset: 14px; border: 2px dashed var(--cyan); border-radius: 14px;
+      background: rgba(9, 12, 18, 0.8); display: none; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: var(--cyan); z-index: 30; pointer-events: none;
+    }
+    .drop-hint.show { display: flex; }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div class="drop-hint" id="drop-hint">Drop Sculta .GLB Model to Spawn with Auto-AABB</div>
+
+  <header class="topbar">
+    <div class="bar-group">
+      <span class="logo">MarkJ</span>
+      <span class="sync-badge" id="sync-badge">● LIVE</span>
+      <select class="scene-select" id="scene-select" title="Select Scene from scenes/"></select>
+      <span class="stat">TICK <b id="hud-tick">0</b></span>
+      <span class="stat">ENTITIES <b id="hud-count">0</b></span>
+      <span class="stat">HEADLESS <b id="hud-sim">—</b></span>
+    </div>
+    <div class="bar-group">
+      <button id="btn-autofix" class="btn primary">⚡ Agent Auto-Fix</button>
+      <button id="btn-play" class="btn emerald">▶ Play</button>
+      <button id="btn-reset" class="btn">↺ Reset</button>
+      <button id="btn-aabb" class="btn">AABBs</button>
+      <button id="btn-touch" class="btn">📱 Touch</button>
+    </div>
+  </header>
+
+  <div class="touch-controls" id="touch-controls">
+    <div class="stick-base" id="stick-base">
+      <div class="stick-knob" id="stick-knob"></div>
+    </div>
+    <button class="jump-btn" id="jump-btn">JUMP</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

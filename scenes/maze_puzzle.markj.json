@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "markj/1.0",
+  "gravity": -24,
+  "fixedHz": 60,
+  "entities": [
+    { "id": "maze_floor", "body": "static", "pos": [0, -0.5, 0], "halfExtents": [8, 0.5, 8], "scultaPipe": "box(16, 1, 16) | mat(\"floor\", color=(0.22,0.24,0.28), roughness=0.8)" },
+    { "id": "wall_north", "body": "static", "pos": [0, 1.1, 7.8], "halfExtents": [8, 1.1, 0.2], "scultaPipe": "box(16, 2.2, 0.4) | mat(\"wall\", color=(0.45,0.44,0.42), roughness=0.7)" },
+    { "id": "wall_south", "body": "static", "pos": [0, 1.1, -7.8], "halfExtents": [8, 1.1, 0.2], "scultaPipe": "box(16, 2.2, 0.4) | mat(\"wall\", color=(0.45,0.44,0.42), roughness=0.7)" },
+    { "id": "wall_east", "body": "static", "pos": [7.8, 1.1, 0], "halfExtents": [0.2, 1.1, 8], "scultaPipe": "box(0.4, 2.2, 16) | mat(\"wall\", color=(0.45,0.44,0.42), roughness=0.7)" },
+    { "id": "wall_west", "body": "static", "pos": [-7.8, 1.1, 0], "halfExtents": [0.2, 1.1, 8], "scultaPipe": "box(0.4, 2.2, 16) | mat(\"wall\", color=(0.45,0.44,0.42), roughness=0.7)" },
+    { "id": "inner_a", "body": "static", "pos": [-1.8, 1.1, -4], "halfExtents": [5.8, 1.1, 0.2], "scultaPipe": "box(11.6, 2.2, 0.4) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "inner_b", "body": "static", "pos": [1.8, 1.1, 0], "halfExtents": [5.8, 1.1, 0.2], "scultaPipe": "box(11.6, 2.2, 0.4) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "inner_c", "body": "static", "pos": [-1.8, 1.1, 4], "halfExtents": [5.8, 1.1, 0.2], "scultaPipe": "box(11.6, 2.2, 0.4) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "baffle_d", "body": "static", "pos": [1, 1.1, -3.2], "halfExtents": [0.2, 1.1, 0.6], "scultaPipe": "box(0.4, 2.2, 1.2) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "baffle_e", "body": "static", "pos": [-1, 1.1, 0.8], "halfExtents": [0.2, 1.1, 0.6], "scultaPipe": "box(0.4, 2.2, 1.2) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "baffle_f", "body": "static", "pos": [-3, 1.1, -7.1], "halfExtents": [0.2, 1.1, 0.5], "scultaPipe": "box(0.4, 2.2, 1.0) | mat(\"inner\", color=(0.35,0.38,0.45), roughness=0.6)" },
+    { "id": "exit_arch", "body": "static", "pos": [-7.26, 1.43, 5.9], "rot": [0, 1.5708, 0], "halfExtents": [0.34, 1.43, 1.3], "glbPath": "assets/maze_arch.glb" },
+    { "id": "sliding_gate", "body": "kinematic", "pos": [0, 1.0, 5.3], "rot": [0, 1.5708, 0], "halfExtents": [0.28, 1.0, 1.1], "glbPath": "assets/maze_gate.glb", "controller": { "type": "patrol", "from": [0, 1.0, 5.3], "to": [0, 1.0, 6.5], "speed": 1.1 } },
+    { "id": "maze_trophy", "body": "trigger", "pos": [-6.0, 0.65, 6.6], "halfExtents": [0.45, 0.65, 0.45], "glbPath": "assets/maze_trophy.glb", "controller": { "type": "spinner", "rate": 2.0 } },
+    { "id": "player", "body": "dynamic", "pos": [-6, 0.6, -5.4], "halfExtents": [0.38, 0.53, 0.38], "controller": { "type": "platformer", "speed": 6.8, "jumpForce": 10.5 } }
+  ]
+}

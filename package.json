@@ -1,0 +1,23 @@
+{
+  "name": "markj-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@markj/core && npm run build --workspace=@markj/sculta-bridge && npm run build --workspace=@markj/mcp && npm run build --workspace=@markj/studio",
+    "test": "npm run build --workspace=@markj/core && npm run build --workspace=@markj/sculta-bridge && npm run build --workspace=@markj/mcp && node --test packages/core/dist/*.test.js packages/sculta-bridge/dist/*.test.js packages/mcp/dist/*.test.js",
+    "mcp": "node packages/mcp/dist/cli.js --project .",
+    "mcp:sculta": "node packages/mcp/dist/cli.js --project . --sculta-cli",
+    "mcp:demo": "npm run build --workspace=@markj/core && npm run build --workspace=@markj/sculta-bridge && npm run build --workspace=@markj/mcp && node packages/mcp/dist/cli.js --demo",
+    "studio": "npm run build --workspace=@markj/core && npm run dev --workspace=@markj/studio",
+    "studio:build": "npm run build --workspace=@markj/core && npm run build --workspace=@markj/studio"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

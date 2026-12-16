@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+.DS_Store
+android/
+ios/
+.agents/mcp_config.json
+.mcp.json
+.cursor/mcp.json
+.gemini/settings.json
